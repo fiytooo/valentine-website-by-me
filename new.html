@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Proposal</title>
+    <style>
+        /* Soft pink/red Valentine theme */
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* Cute, handwritten-like font */
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffecd2);
+            color: #d63384;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Floating hearts animation */
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff6b9d;
+            animation: float 6s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main container */
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 90%;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        button {
+            font-family: inherit;
+            font-size: 1.5rem;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #yes-btn {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            transform: scale(1);
+        }
+
+        #no-btn {
+            background: linear-gradient(45deg, #a8e6cf, #dcedc8);
+            color: #d63384;
+        }
+
+        #no-btn.shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .message {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .message.show {
+            opacity: 1;
+        }
+
+        /* Gift page styles */
+        .gift-page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gifts {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .gift-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: 200px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-card:hover {
+            transform: scale(1.05);
+        }
+
+        .gift-content {
+            display: none;
+            margin-top: 1rem;
+        }
+
+        .gift-content.show {
+            display: block;
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff6b9d;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .gifts {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts -->
+    <div class="heart" style="left: 10%; animation-delay: 0s;">💖</div>
+    <div class="heart" style="left: 20%; animation-delay: 1s;">❤️</div>
+    <div class="heart" style="left: 30%; animation-delay: 2s;">💕</div>
+    <div class="heart" style="left: 40%; animation-delay: 3s;">💘</div>
+    <div class="heart" style="left: 50%; animation-delay: 4s;">💓</div>
+    <div class="heart" style="left: 60%; animation-delay: 5s;">💗</div>
+    <div class="heart" style="left: 70%; animation-delay: 6s;">💞</div>
+    <div class="heart" style="left: 80%; animation-delay: 7s;">💝</div>
+    <div class="heart" style="left: 90%; animation-delay: 8s;">💟</div>
+
+    <!-- Main Proposal Page -->
+    <div id="proposal-page" class="container">
+        <h1>Will you be my Valentine? 💖</h1>
+        <div class="buttons">
+            <button id="yes-btn">YES 💕</button>
+            <button id="no-btn">NO 💔</button>
+        </div>
+        <div id="message" class="message"></div>
+    </div>
+
+    <!-- Gift Reveal Page -->
+    <div id="gift-page" class="container gift-page">
+        <h1>Yay! You said YES 💘</h1>
+        <div class="gifts">
+            <div class="gift-card" id="gift1">
+                💝 Love Letter
+                <div class="gift-content">
+                    <p>My dearest, from the moment I met you, my heart has been yours. Happy Valentine's Day! ❤️</p>
+                </div>
+            </div>
+            <div class="gift-card" id="gift2">
+                🧸 Teddy Hug
+                <div class="gift-content">
+                    <img src="https://media.giphy.com/media/3o7TKz9bX9Z8LxJL7y/giphy.gif" alt="Teddy Hug" style="width: 100%; border-radius: 10px;">
+                </div>
+            </div>
+            <div class="gift-card" id="gift3">
+                🍫 Chocolate & 🌹 Rose
+                <div class="gift-content">
+                    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Chocolate and Rose" style="width: 100%; border-radius: 10px;">
+                </div>
+            </div>
+        </div>
+        <footer>Made with ❤️ just for you</footer>
+    </div>
+
+    <!-- Background music (optional, muted by default) -->
+    <audio id="bg-music" loop muted>
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav"> <!-- Placeholder; replace with a romantic track if available -->
+    </audio>
+    <button id="mute-btn" style="position: fixed; bottom: 10px; right: 10px; background: #ff6b9d; color: white; border: none; padding: 0.5rem; border-radius: 50%; cursor: pointer;">🔊</button>
+
+    <script>
+        // JavaScript for interactivity
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const message = document.getElementById('message');
+        const proposalPage = document.getElementById('proposal-page');
+        const giftPage = document.getElementById('gift-page');
+        const muteBtn = document.getElementById('mute-btn');
+        const bgMusic = document.getElementById('bg-music');
+
+        // Messages for NO button loop
+        const noMessages = [
+            "Think once more 🥺",
+            "Are you really sure? 💔",
+            "Please don’t say no 😭",
+            "My heart is breaking 💔",
+            "One more chance? 😊",
+            "You're my everything! 💖"
+        ];
+        let noClickCount = 0;
+
+        // NO button logic: playful loop
+        noBtn.addEventListener('click', () => {
+            // Show message
+            message.textContent = noMessages[noClickCount % noMessages.length];
+            message.classList.add('show');
+
+            // Make YES button bigger
+            const scale = 1 + (noClickCount * 0.1);
+            yesBtn.style.transform = `scale(${scale})`;
+
+            // Shake NO button
+            noBtn.classList.add('shake');
+            setTimeout(() => noBtn.classList.remove('shake'), 500);
+
+            // Move NO button randomly (simple random position)
+            const container = document.querySelector('.container');
+            const maxX = container.offsetWidth - noBtn.offsetWidth;
+            const maxY = container.offsetHeight - noBtn.offsetHeight;
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = Math.random() * maxX + 'px';
+            noBtn.style.top = Math.random() * maxY + 'px';
+
+            noClickCount++;
+        });
+
+        // YES button logic: redirect to gift page with animation
+        yesBtn.addEventListener('click', () => {
+            // Hide proposal page
+            proposalPage.style.display = 'none';
+
+            // Show gift page
+            giftPage.style.display = 'flex';
+
+            // Add confetti animation
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }
+
+            // Play music if not muted
+            if (!bgMusic.muted) {
+                bgMusic.play();
+            }
+        });
+
+        // Gift card click to reveal content
+        document.querySelectorAll('.gift-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const content = card.querySelector('.gift-content');
+                content.classList.toggle('show');
+            });
+        });
+
+        // Mute button
+        muteBtn.addEventListener('click', () => {
+            bgMusic.muted = !bgMusic.muted;
+            muteBtn.textContent = bgMusic.muted ? '🔇' : '🔊';
+        });
+    </script>
+</body>
+</html>
